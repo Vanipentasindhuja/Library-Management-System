@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <nav th:fragment="staffNav" class="nav staff">
+    <span class="brand">Library | Staff Portal</span>
+    <a th:href="@{/staff/members}">Members</a>
+    <a th:href="@{/staff/dashboard}">Dashboard</a>
+    <a th:href="@{/staff/issue}">Issue Book</a>
+    <a th:href="@{/staff/return}">Return Book</a>
+    <a th:href="@{/staff/books}">Add Book</a>
+    <a th:href="@{/staff/acquisitions}">Acquisitions</a>
+    <a th:href="@{/staff/vendors}">Vendors</a>
+    <a th:href="@{/staff/inventory}">Inventory</a>
+    <a th:href="@{/staff/fines}">Fines</a>
+    <form th:action="@{/logout}" method="post" class="nav-logout">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <button type="submit" class="link-button">Logout</button>
+    </form>
+    <script th:src="@{/password-visibility.js}" defer></script>
+  </nav>
+  <nav th:fragment="studentNav" class="nav student">
+    <span class="brand">Library | Member Portal</span>
+    <a th:href="@{/student/dashboard}">Dashboard</a>
+    <a th:href="@{/student/books}">My Books</a>
+    <a th:href="@{/student/catalog}">Search Catalog</a>
+    <a th:href="@{/student/reservations}">My Reservations</a>
+    <a th:href="@{/student/fines}">My Fines</a>
+    <a th:href="@{/student/notifications}">Email Preferences</a>
+    <a th:href="@{/student/account/password}">Update Password</a>
+    <form th:action="@{/logout}" method="post" class="nav-logout">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <button type="submit" class="link-button">Logout</button>
+    </form>
+  </nav>
+</body>
+</html>

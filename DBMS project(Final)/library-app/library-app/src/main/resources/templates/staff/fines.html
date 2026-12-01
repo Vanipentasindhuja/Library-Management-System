@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Fines - Staff</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: staffNav}"></div>
+  <main class="container">
+    <h2>Fine management</h2>
+    <div class="ok" th:if="${msg}" th:text="${msg}"></div>
+    <div class="error" th:if="${err}" th:text="${err}"></div>
+    <p class="muted">Payment records are restricted to staff. The current payment action is a demo simulation only; it does not collect or verify real money.</p>
+    <p class="error" th:unless="${paymentSchemaAvailable}">
+      Simulated payment records are unavailable. Apply <code>sql/07_workflow_features.sql</code> only after backing up and testing it on a disposable database.
+    </p>
+
+    <section class="card">
+      <h3>Find a fine</h3>
+      <form th:action="@{/staff/fines}" method="get" class="form-grid">
+        <label>Member ID or Issue ID
+          <input type="number" name="q" min="1" step="1" required
+                 th:value="${q}" placeholder="Enter one ID">
+        </label>
+        <div class="form-actions">
+          <button type="submit">Search fines</button>
+          <a th:href="@{/staff/fines}">Clear</a>
+        </div>
+      </form>
+      <p class="muted" th:if="${!searchPerformed and err == null}">Enter a member ID or issue ID to see matching unpaid fines and payment history.</p>
+    </section>
+
+    <section class="card">
+      <h3>Pending fines</h3>
+      <p class="muted" th:if="${searchPerformed and #lists.isEmpty(unpaidFines)}">No unpaid fine matches this member or issue ID.</p>
+      <p class="muted" th:if="${!searchPerformed and err == null}">Search to display matching fines.</p>
+      <table th:if="${!#lists.isEmpty(unpaidFines)}">
+        <thead>
+          <tr><th>Fine ID</th><th>Member</th><th>Book</th><th>Issue ID</th><th>Days late</th><th>Amount</th><th>Demo action</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="fine : ${unpaidFines}">
+            <td th:text="${fine['Fine_ID']}"></td>
+            <td th:text="|${fine['Member_Name']} (${fine['Member_ID']})|"></td>
+            <td th:text="${fine['Title']}"></td>
+            <td th:text="${fine['Issue_ID']}"></td>
+            <td th:text="${fine['Days_Late']}"></td>
+            <td th:text="'Rs ' + ${fine['Fine_Amount']}"></td>
+            <td>
+              <form th:if="${paymentSchemaAvailable}"
+                    th:action="@{/staff/fines/{id}/record-demo-payment(id=${fine['Fine_ID']})}"
+                    method="post">
+                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                <button class="small" type="submit"
+                        onclick="return confirm('Record a DEMO payment only? No real funds will be collected.');">
+                  Record demo payment
+                </button>
+              </form>
+              <span class="muted" th:unless="${paymentSchemaAvailable}">Unavailable</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3>Recorded demo payments</h3>
+      <p class="muted" th:if="${searchPerformed and #lists.isEmpty(paymentHistory)}">No payment history matches this member or issue ID.</p>
+      <p class="muted" th:if="${!searchPerformed and err == null}">Search to display matching payment history.</p>
+      <table th:if="${!#lists.isEmpty(paymentHistory)}">
+        <thead>
+          <tr><th>Receipt</th><th>Fine</th><th>Member</th><th>Book</th><th>Amount</th><th>Recorded at</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="payment : ${paymentHistory}">
+            <td th:text="${payment['Receipt_Number']}"></td>
+            <td th:text="${payment['Fine_ID']}"></td>
+            <td th:text="|${payment['Member_Name']} (${payment['Member_ID']})|"></td>
+            <td th:text="${payment['Title']}"></td>
+            <td th:text="'Rs ' + ${payment['Amount']}"></td>
+            <td th:text="${payment['Paid_At']}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

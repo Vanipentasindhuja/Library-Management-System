@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendors - Staff</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: staffNav}"></div>
+  <main class="container">
+    <h2>Vendor management</h2>
+    <div class="ok" th:if="${msg}" th:text="${msg}"></div>
+    <div class="error" th:if="${err}" th:text="${err}"></div>
+    <p class="muted">Vendor IDs are assigned by the library database. An exact match of the vendor details and contact list will not be added twice. Contact fields accept comma-separated values.</p>
+
+    <section class="card">
+      <h3>Add vendor</h3>
+      <form th:action="@{/staff/vendors}" method="post" class="form-grid">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>First name / organization<input type="text" name="firstName" maxlength="50" required></label>
+        <label>Middle name<input type="text" name="middleName" maxlength="50"></label>
+        <label>Last name / organization<input type="text" name="lastName" maxlength="50" required></label>
+        <label>Street<input type="text" name="street" maxlength="100"></label>
+        <label>City<input type="text" name="city" maxlength="50"></label>
+        <label>State<input type="text" name="state" maxlength="50"></label>
+        <label>PIN code<input type="text" name="pinCode" maxlength="10"></label>
+        <label>Phone numbers (comma-separated)<input type="text" name="phoneNumbers"></label>
+        <label>Email addresses (comma-separated)<input type="text" name="emails"></label>
+        <div><button type="submit">Add vendor</button></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Search vendors</h3>
+      <form th:action="@{/staff/vendors}" method="get">
+        <label>Vendor ID, name, city, or state
+          <input type="text" name="q" maxlength="100" th:value="${q}">
+        </label>
+        <button type="submit">Search</button>
+        <a th:href="@{/staff/vendors}">Clear</a>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Vendors and purchase history</h3>
+      <p class="muted" th:if="${#lists.isEmpty(vendors)}">No vendors match this search.</p>
+      <table th:unless="${#lists.isEmpty(vendors)}">
+        <thead>
+          <tr><th>ID</th><th>Vendor</th><th>Location</th><th>Phone</th><th>Email</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="vendor : ${vendors}">
+            <td th:text="${vendor['Vendor_ID']}"></td>
+            <td th:text="${vendor['First_Name'] + ' ' + (vendor['Middle_Name'] ?: '') + ' ' + vendor['Last_Name']}"></td>
+            <td th:text="${(vendor['City'] ?: '') + ', ' + (vendor['State'] ?: '')}"></td>
+            <td th:text="${vendor['Phone_Numbers']} ?: '-'"></td>
+            <td th:text="${vendor['Emails']} ?: '-'"></td>
+            <td><a th:href="@{/staff/vendors/{id}(id=${vendor['Vendor_ID']})}">View / edit</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Reservations - Member</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="student-page">
+  <div th:replace="~{fragments :: studentNav}"></div>
+  <div class="container">
+    <div class="card">
+      <h2>My reservations</h2>
+      <div class="ok" th:if="${msg}" th:text="${msg}"></div>
+      <p class="muted" th:if="${#lists.isEmpty(rows)}">No reservations yet. Search the catalog to reserve a book whose copies are all issued.</p>
+      <table th:unless="${#lists.isEmpty(rows)}">
+        <tr><th>Reservation ID</th><th>Book</th><th>Date</th><th>Queue position</th><th>Status</th></tr>
+        <tr th:each="row : ${rows}">
+          <td th:text="${row['Reservation_ID']}"></td>
+          <td th:text="${row['Title']}"></td>
+          <td th:text="${row['Reservation_Date']}"></td>
+          <td th:text="${row['Queue_Position']}"></td>
+          <td th:text="${row['Reservation_Status']}"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Staff Dashboard</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: staffNav}"></div>
+  <main class="container">
+    <h2>Staff dashboard</h2>
+
+    <section class="dashboard-grid" aria-label="Library statistics">
+      <div class="card metric">
+        <h3>Catalog</h3>
+        <p>Book titles: <strong th:text="${stats['Total_Book_Titles']}">0</strong></p>
+        <p>Physical copies: <strong th:text="${stats['Total_Copies']}">0</strong></p>
+      </div>
+      <div class="card metric">
+        <h3>Copies by status</h3>
+        <p>Available: <strong th:text="${stats['Available_Copies']}">0</strong></p>
+        <p>Issued: <strong th:text="${stats['Issued_Copies']}">0</strong></p>
+        <p>Lost: <strong th:text="${stats['Lost_Copies']}">0</strong></p>
+        <p th:if="${damagedCopiesAvailable}">Damaged: <strong th:text="${stats['Damaged_Copies']}">0</strong></p>
+      </div>
+      <div class="card metric">
+        <h3>Loans</h3>
+        <p>Active: <strong th:text="${stats['Active_Loans']}">0</strong></p>
+        <p>Overdue: <strong th:text="${stats['Overdue_Loans']}">0</strong></p>
+      </div>
+      <div class="card metric">
+        <h3>Reservations</h3>
+        <p>Active: <strong th:text="${stats['Active_Reservations']}">0</strong></p>
+        <p th:if="${reservationHoldsAvailable}">Awaiting collection: <strong th:text="${stats['Awaiting_Collection']}">0</strong></p>
+      </div>
+      <div class="card metric">
+        <h3>Fines</h3>
+        <p>Outstanding: <strong th:text="'Rs ' + ${stats['Outstanding_Fines']}">Rs 0.00</strong></p>
+        <p>Paid fines: <strong th:text="${stats['Paid_Fine_Count']}">0</strong></p>
+        <div th:if="${paymentRecordsAvailable}">
+          <p>Recorded simulated payments: <strong th:text="${stats['Recorded_Payment_Count']}">0</strong></p>
+          <p>Payment amount recorded: <strong th:text="'Rs ' + ${stats['Recorded_Payment_Amount']}">Rs 0.00</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Recent issues, returns, acquisitions, and receipts</h3>
+      <p class="muted" th:if="${#lists.isEmpty(activity)}">No issue, return, acquisition, or receipt activity recorded.</p>
+      <table th:unless="${#lists.isEmpty(activity)}">
+        <thead>
+          <tr><th>Activity</th><th>Date</th><th>Reference</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="row : ${activity}">
+            <td th:text="${row['Activity_Type']}"></td>
+            <td th:text="${row['Activity_Date']}"></td>
+            <td th:text="${row['Activity_ID']}"></td>
+            <td th:text="${row['Details']}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

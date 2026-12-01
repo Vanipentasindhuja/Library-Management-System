@@ -1,0 +1,33 @@
+Requirement: 
+"In the institute library, there are a large number of books and each book has a unique accession number, a title, 
+one or more authors, an edition, a publisher and a price. Every book is placed under a call number based on 
+either the Colon Classification or the Dewey Decimal Classification system, and belongs to a section, such as the 
+Text Book Section, the General Books Section or the SC/ST collection. Since the library keeps more than one 
+copy of many books, each copy is tracked separately using its own accession number and a status showing 
+whether it is available, issued or lost. Reference books, bound journal volumes and standards are kept apart 
+from the regular collection and are issued only to faculty members for overnight use with the librarian's 
+permission, and items like theses, dissertations and CDs are not issued out of the library at all. 
+The library has members, and each member has a unique member ID, a name, a phone number and an email 
+address, along with a category such as Faculty, Non-Faculty Staff, UG Student, PG Student or Research Scholar. 
+Each category has its own borrowing limit and loan period. For example, a Faculty member can hold 20 books 
+for 180 days, a UG student can hold 3 general books and 2 competitive exam books for 60 days apart from 4 
+textbook-bank books for a semester, a PG student can hold 6 general books and 2 competitive exam books for 
+60 days apart from 2 textbook-bank books for a semester, and a Research Scholar can hold 5 general books and 
+2 competitive exam books for 60 days. Students additionally have a roll number and a department, and SC/ST 
+students get extra textbook-bank books compared to other students in their category. Students show their 
+institute ID card to borrow books, while staff and faculty use a library passbook, which has to be shown both 
+while borrowing and while returning a book. 
+When a copy of a book is issued to a member, the library records the issue date, the due date, which depends on 
+the loan period for the member's category, and later the return date. If a book is returned after its due date, a 
+fine of Rupee 1 per day per book is charged, and this fine is tracked separately so that payment against it can be 
+recorded. If a member has an overdue book that has not been returned, no further books can be issued to that 
+member until the overdue book comes back, and a member's borrowing privileges can also be withdrawn or 
+restricted in case of misbehavior or misuse.
+If all copies of a book are already issued, a member can place a reservation on that book, and reservations are 
+handled in the order they are placed, so that when a copy becomes available, it is offered first to the member 
+who reserved it earliest. 
+New books are added to the library through an acquisition process, where each acquisition is linked to a vendor 
+or publisher, an order date, a quantity and a price, and this price is also used as the reference value to calculate 
+the replacement cost if a copy of the book is later lost. Library staff, who are different from ordinary members, 
+are the ones who handle issuing, returning and acquiring books, and each staff member has a unique employee 
+ID, a name and a role."

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Login</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div class="container login-box">
+    <div class="card">
+      <h2>Library Management System</h2>
+      <p class="muted">Shreenivas Deshpande Library, IIT (BHU) Varanasi</p>
+      <div class="error" th:if="${error}" th:text="${error}"></div>
+      <form th:action="@{/login}" method="post">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>Username
+          <input type="text" name="username" autocomplete="username" required autofocus>
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Log in</button>
+      </form>
+      <p><a th:href="@{/forgot-password}">Forgot member password?</a></p>
+    </div>
+  </div>
+  <script th:src="@{/password-visibility.js}" defer></script>
+</body>
+</html>

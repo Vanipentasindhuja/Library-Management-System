@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendor Details - Staff</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: staffNav}"></div>
+  <main class="container">
+    <h2>Vendor details</h2>
+    <div class="ok" th:if="${msg}" th:text="${msg}"></div>
+    <div class="error" th:if="${err}" th:text="${err}"></div>
+    <p><a th:href="@{/staff/vendors}">Back to vendors</a></p>
+
+    <section class="card">
+      <h3>Update vendor information</h3>
+      <form th:action="@{/staff/vendors/{id}(id=${vendorId})}" method="post" class="form-grid">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>Vendor ID<input type="text" th:value="${vendor['Vendor_ID']}" readonly></label>
+        <label>First name / organization<input type="text" name="firstName" maxlength="50" th:value="${vendor['First_Name']}" required></label>
+        <label>Middle name<input type="text" name="middleName" maxlength="50" th:value="${vendor['Middle_Name']}"></label>
+        <label>Last name / organization<input type="text" name="lastName" maxlength="50" th:value="${vendor['Last_Name']}" required></label>
+        <label>Street<input type="text" name="street" maxlength="100" th:value="${vendor['Street']}"></label>
+        <label>City<input type="text" name="city" maxlength="50" th:value="${vendor['City']}"></label>
+        <label>State<input type="text" name="state" maxlength="50" th:value="${vendor['State']}"></label>
+        <label>PIN code<input type="text" name="pinCode" maxlength="10" th:value="${vendor['PIN_Code']}"></label>
+        <label>Add phone numbers (comma-separated)<input type="text" name="phoneNumbers"></label>
+        <label>Add email addresses (comma-separated)<input type="text" name="emails"></label>
+        <div><button type="submit">Save vendor details</button></div>
+      </form>
+      <p class="muted">Contact entries are append-only from this form; duplicate contacts are ignored. Existing contact rows are preserved.</p>
+    </section>
+
+    <section class="card">
+      <h3>Contact details</h3>
+      <h4>Phone numbers</h4>
+      <p class="muted" th:if="${#lists.isEmpty(phones)}">No phone numbers recorded.</p>
+      <ul th:unless="${#lists.isEmpty(phones)}">
+        <li th:each="phone : ${phones}" th:text="${phone['Phone_Number']}"></li>
+      </ul>
+      <h4>Email addresses</h4>
+      <p class="muted" th:if="${#lists.isEmpty(emails)}">No email addresses recorded.</p>
+      <ul th:unless="${#lists.isEmpty(emails)}">
+        <li th:each="email : ${emails}" th:text="${email['Email']}"></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>Purchase history</h3>
+      <div th:if="${not #lists.isEmpty(expenditureByPeriod)}">
+        <p>Acquisition records: <strong th:text="${expenditureByPeriod[0]['Acquisition_Count']}"></strong></p>
+        <p>Quantity ordered: <strong th:text="${expenditureByPeriod[0]['Quantity_Ordered']}"></strong></p>
+        <p th:if="${receiptSchemaAvailable}">Quantity received: <strong th:text="${expenditureByPeriod[0]['Quantity_Received']}"></strong></p>
+        <p th:if="${receiptSchemaAvailable}">Quantity outstanding: <strong th:text="${expenditureByPeriod[0]['Quantity_Outstanding']}"></strong></p>
+        <p class="muted" th:unless="${receiptSchemaAvailable}">Receipt totals are unavailable until the acquisition receiving migration is applied.</p>
+        <p>Total recorded expenditure: <strong th:text="'Rs ' + ${expenditureByPeriod[0]['Recorded_Expenditure']}"></strong></p>
+      </div>
+      <p class="muted" th:if="${#lists.isEmpty(history)}">No acquisition history recorded for this vendor.</p>
+      <table th:unless="${#lists.isEmpty(history)}">
+        <thead><tr><th>Acquisition ID</th><th>Order date</th><th>Book</th><th>Quantity</th><th>Unit purchase price</th><th>Total purchase price</th><th>Recorded by</th></tr></thead>
+        <tbody>
+          <tr th:each="row : ${history}">
+            <td th:text="${row['Acquisition_ID']}"></td>
+            <td th:text="${row['Order_Date']}"></td>
+            <td th:text="${row['Title']}"></td>
+            <td th:text="${row['Quantity']}"></td>
+            <td th:text="'Rs ' + ${row['Unit_Purchase_Price']}"></td>
+            <td th:text="'Rs ' + ${row['Total_Purchase_Price']}"></td>
+            <td th:text="${row['Staff_Name']}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

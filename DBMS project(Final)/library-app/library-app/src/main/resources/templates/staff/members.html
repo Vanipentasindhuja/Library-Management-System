@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Members - Staff</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: staffNav}"></div>
+  <main class="container">
+    <h2>Member management</h2>
+    <div class="ok" th:if="${msg}" th:text="${msg}"></div>
+    <div class="error" th:if="${err}" th:text="${err}"></div>
+    <p class="muted">Member IDs are manually assigned by the institution. Enter an ID issued through your established library process; the app never generates or renumbers it.</p>
+    <section class="card">
+      <h3>Add member</h3>
+      <form th:action="@{/staff/members}" method="post" class="form-grid">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>Staff-assigned member ID<input type="number" min="1" name="memberId" required></label>
+        <label>First name<input name="firstName" maxlength="50" required></label>
+        <label>Middle name<input name="middleName" maxlength="50"></label>
+        <label>Last name<input name="lastName" maxlength="50" required></label>
+        <label>Category<select name="categoryId" required><option value="">Select</option>
+          <option th:each="category : ${categories}" th:value="${category['Category_ID']}" th:text="${category['Category_Name']}"></option>
+        </select></label>
+        <label>Student roll number<input name="rollNumber" maxlength="30"></label>
+        <label>Student department<input name="department" maxlength="100"></label>
+        <label>Student caste<select name="caste"><option value="">Not a student</option>
+          <option>SC</option><option>ST</option><option>General</option><option>OBC</option><option>EWS</option>
+        </select></label>
+        <label>Phone numbers (comma-separated)<input name="phones"></label>
+        <label>Email addresses (comma-separated)<input name="emails"></label>
+        <label>Optional borrower login username<input name="username" maxlength="50"></label>
+        <label>Optional borrower login password<input type="password" name="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
+        <div><button type="submit">Add member</button></div>
+      </form>
+    </section>
+    <section class="card">
+      <h3>Create login for an existing borrower</h3>
+      <p class="muted">Use the existing institution-assigned Member ID. The login is scoped to that member's own borrower portal.</p>
+      <form th:action="@{/staff/members/account}" method="post" class="form-grid">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>Existing Member ID<input type="number" min="1" name="memberId" required></label>
+        <label>Username<input name="username" maxlength="50" required></label>
+        <label>Password<input type="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+        <button type="submit">Create borrower login</button>
+      </form>
+    </section>
+    <section class="card">
+      <h3>Search members</h3>
+      <form th:action="@{/staff/members}" method="get">
+        <label>ID, name, category, status, or student roll number<input name="q" maxlength="100" th:value="${q}"></label>
+        <button type="submit">Search</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Student details</th><th>Phone</th><th>Email</th><th>Status</th><th>Update status</th><th>Login credentials</th></tr></thead>
+        <tbody><tr th:each="member : ${members}">
+          <td th:text="${member['Member_ID']}"></td>
+          <td th:text="${member['First_Name'] + ' ' + (member['Middle_Name'] ?: '') + ' ' + member['Last_Name']}"></td>
+          <td th:text="${member['Category_Name']}"></td>
+          <td th:text="${member['Roll_Number'] != null ? member['Roll_Number'] + ' / ' + member['Department'] : '-'}"></td>
+          <td th:text="${member['Phones']} ?: '-'"></td><td th:text="${member['Emails']} ?: '-'"></td>
+          <td th:text="${member['Borrowing_Status']}"></td>
+          <td><form th:action="@{/staff/members/{id}/status(id=${member['Member_ID']})}" method="post">
+            <input type="hidden" name="_csrf" th:value="${csrfToken}">
+            <select name="borrowingStatus"><option>Active</option><option>Restricted</option><option>Withdrawn</option></select>
+            <button class="small" type="submit">Save</button>
+          </form></td>
+          <td>
+            <form th:if="${member['Account_Username'] != null}"
+                  th:action="@{/staff/members/{id}/account(id=${member['Member_ID']})}" method="post">
+              <input type="hidden" name="_csrf" th:value="${csrfToken}">
+              <label>Username
+                <input name="username" maxlength="50" th:value="${member['Account_Username']}" required>
+              </label>
+              <label>New password (leave blank to keep)
+                <input type="password" name="newPassword" minlength="8" maxlength="72" autocomplete="new-password">
+              </label>
+              <button class="small" type="submit">Update login</button>
+            </form>
+            <span th:unless="${member['Account_Username'] != null}">No login account</span>
+          </td>
+        </tr></tbody>
+      </table>
+      <nav class="pagination" aria-label="Member pages">
+        <a th:if="${currentPage > 1}" th:href="@{/staff/members(q=${q},page=${currentPage - 1})}">Previous</a>
+        <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+        <a th:if="${currentPage < totalPages}" th:href="@{/staff/members(q=${q},page=${currentPage + 1})}">Next</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

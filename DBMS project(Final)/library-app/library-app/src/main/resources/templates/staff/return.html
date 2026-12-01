@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Return Book - Staff</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: staffNav}"></div>
+  <div class="container">
+    <div class="card">
+      <h2>Return a book</h2>
+      <div class="ok" th:if="${msg}" th:text="${msg}"></div>
+      <div class="error" th:if="${err}" th:text="${err}"></div>
+      <form th:action="@{/staff/return}" method="post">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>Issue ID</label>
+        <input type="number" name="issueId" required>
+        <button type="submit">Return</button>
+      </form>
+      <h3>Declare a book lost</h3>
+      <p class="muted">A book can be declared lost before or after its due date. If it is not overdue, the fee is the book price.</p>
+      <form th:action="@{/staff/lost}" method="post"
+            onsubmit="return confirm('Declare this book lost? This action cannot be undone.');">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>Issue ID</label>
+        <input type="number" name="issueId" required>
+        <button type="submit">Declare Lost</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Currently issued (earliest due first)</h2>
+      <p class="muted">Rows in red are overdue. Returning creates a fine of Rs 1 per day late. Declaring a book lost closes the loan and marks the copy unavailable. This can be done before the due date; the lost-book fee is the book price plus 10% of any overdue fine accrued by the loss date.</p>
+      <table>
+        <tr><th>Issue ID</th><th>Member</th><th>Book</th><th>Issued</th><th>Due</th><th>Days overdue</th><th>Actions</th></tr>
+        <tr th:each="row : ${open}" th:classappend="${row['Days_Overdue'] gt 0} ? 'overdue'">
+          <td th:text="${row['Issue_ID']}"></td>
+          <td th:text="${row['Member_ID']} + ' - ' + ${row['Member_Name']}"></td>
+          <td th:text="${row['Title']}"></td>
+          <td th:text="${row['Issue_Date']}"></td>
+          <td th:text="${row['Due_Date']}"></td>
+          <td th:text="${row['Days_Overdue'] gt 0} ? ${row['Days_Overdue']} : 0"></td>
+          <td>
+            <form th:action="@{/staff/return}" method="post">
+              <input type="hidden" name="_csrf" th:value="${csrfToken}">
+              <input type="hidden" name="issueId" th:value="${row['Issue_ID']}">
+              <button class="small" type="submit">Return</button>
+            </form>
+            <form th:action="@{/staff/lost}" method="post"
+                  onsubmit="return confirm('Declare this book lost? This action cannot be undone.');">
+              <input type="hidden" name="_csrf" th:value="${csrfToken}">
+              <input type="hidden" name="issueId" th:value="${row['Issue_ID']}">
+              <button class="small" type="submit">Declare Lost</button>
+            </form>
+            <form th:if="${renewalSchemaAvailable and row['Days_Overdue'] le 0}"
+                  th:action="@{/staff/renew}" method="post">
+              <input type="hidden" name="_csrf" th:value="${csrfToken}">
+              <input type="hidden" name="issueId" th:value="${row['Issue_ID']}">
+              <button class="small" type="submit">Renew once</button>
+            </form>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

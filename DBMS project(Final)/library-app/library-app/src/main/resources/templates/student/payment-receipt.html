@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulated Payment Receipt - Library</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="student-page">
+  <div th:replace="~{fragments :: studentNav}"></div>
+  <main class="container">
+    <section class="card">
+      <h2>Simulated fine payment receipt</h2>
+      <p class="muted">DEMO ONLY — no money was collected and no banking information was used.</p>
+      <dl>
+        <dt>Receipt number</dt><dd th:text="${payment.receiptNumber}"></dd>
+        <dt>Payment record</dt><dd th:text="${payment.paymentId}"></dd>
+        <dt>Amount</dt><dd th:text="'Rs ' + ${payment.amount}"></dd>
+        <dt>Recorded at</dt><dd th:text="${payment.paidAt} ?: 'Just now'"></dd>
+      </dl>
+      <button type="button" onclick="window.print()">Print receipt</button>
+      <p><a th:href="@{/student/fines}">Return to My Fines</a></p>
+    </section>
+  </main>
+</body>
+</html>

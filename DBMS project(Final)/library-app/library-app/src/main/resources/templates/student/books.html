@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Books - Member</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="student-page">
+  <div th:replace="~{fragments :: studentNav}"></div>
+  <div class="container">
+    <div class="card">
+      <h2>My issued books</h2>
+      <p class="muted" th:if="${#lists.isEmpty(rows)}">You have not borrowed any books yet.</p>
+      <table th:unless="${#lists.isEmpty(rows)}">
+        <tr><th>Issue ID</th><th>Book</th><th>Issued</th><th>Due</th><th>Returned/lost on</th><th>Status</th></tr>
+        <tr th:each="row : ${rows}">
+          <td th:text="${row['Issue_ID']}"></td>
+          <td th:text="${row['Title']}"></td>
+          <td th:text="${row['Issue_Date']}"></td>
+          <td th:text="${row['Due_Date']}"></td>
+          <td th:text="${row['Return_Date']} ?: '-'"></td>
+          <td th:if="${row['Issue_Status'] == 'Lost'}" class="bad">Lost</td>
+          <td th:if="${row['Issue_Status'] == 'Issued' and row['Days_Overdue'] gt 0}" class="bad"
+              th:text="'Overdue by ' + ${row['Days_Overdue']} + ' day(s)'"></td>
+          <td th:if="${row['Issue_Status'] == 'Issued' and row['Days_Overdue'] le 0}">Issued</td>
+          <td th:if="${row['Issue_Status'] == 'Returned'}">Returned</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

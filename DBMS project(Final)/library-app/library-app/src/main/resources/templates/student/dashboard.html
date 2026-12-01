@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Member Dashboard</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="student-page">
+  <div th:replace="~{fragments :: studentNav}"></div>
+  <main class="container">
+    <h2>Member dashboard</h2>
+    <section class="dashboard-grid" aria-label="My library summary">
+      <div class="card metric"><h3>Active loans</h3><strong th:text="${stats['Active_Loans']}">0</strong></div>
+      <div class="card metric"><h3>Overdue loans</h3><strong th:text="${stats['Overdue_Loans']}">0</strong></div>
+      <div class="card metric"><h3>Active reservations</h3><strong th:text="${stats['Active_Reservations']}">0</strong></div>
+      <div class="card metric"><h3>Unpaid fines</h3><strong th:text="'Rs ' + ${stats['Unpaid_Fines']}">Rs 0.00</strong></div>
+    </section>
+    <section class="card">
+      <h3>Upcoming due dates</h3>
+      <p class="muted" th:if="${#lists.isEmpty(upcoming)}">No active loans.</p>
+      <table th:unless="${#lists.isEmpty(upcoming)}">
+        <thead><tr><th>Title</th><th>Due</th><th>Days until due</th></tr></thead>
+        <tbody>
+          <tr th:each="loan : ${upcoming}">
+            <td th:text="${loan['Title']}"></td>
+            <td th:text="${loan['Due_Date']}"></td>
+            <td th:text="${loan['Days_Until_Due']}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

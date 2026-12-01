@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Notification Preferences</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: studentNav}"></div>
+  <main class="container">
+    <h2>Email notification preferences</h2>
+    <p class="success" th:if="${msg}" th:text="${msg}"></p>
+    <p class="error" th:if="${err}" th:text="${err}"></p>
+    <section class="card" th:if="${preferencesAvailable}">
+      <p>Email reminders and library updates are optional. Notifications are sent only to a valid email address registered to your membership.</p>
+      <p th:if="${!hasValidEmail}" class="muted">No valid registered email address was found. Ask library staff to update your member contact details before opting in.</p>
+      <form th:action="@{/student/notifications/email}" method="post">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>
+          <input type="checkbox" name="emailOptIn" value="true"
+                 th:checked="${emailOptIn}" th:disabled="${!hasValidEmail and !emailOptIn}">
+          I agree to receive library emails, including due-date reminders, reservation updates, and simulated-payment receipts.
+        </label>
+        <button type="submit">Save preference</button>
+      </form>
+    </section>
+    <section class="card" th:unless="${preferencesAvailable}">
+      <p>Email notification preferences are not available in this database yet.</p>
+    </section>
+  </main>
+</body>
+</html>

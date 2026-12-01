@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Issue Book - Staff</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: staffNav}"></div>
+  <div class="container">
+    <div class="card">
+      <h2>Issue a book</h2>
+      <div class="ok" th:if="${msg}" th:text="${msg}"></div>
+      <div class="error" th:if="${err}" th:text="${err}"></div>
+      <form th:action="@{/staff/issue}" method="post">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        <label>Member ID</label>
+        <input type="number" name="memberId" required>
+        <label>Copy ID</label>
+        <input type="number" name="copyId" required>
+        <button type="submit">Issue</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Search issue records</h2>
+      <form th:action="@{/staff/issue}" method="get" class="form-grid">
+        <label>Issue ID, member ID, member name, or book title
+          <input type="search" name="q" maxlength="200" th:value="${q}">
+        </label>
+        <div class="form-actions">
+          <button type="submit">Search</button>
+          <a th:href="@{/staff/issue}">Clear</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 th:text="${q != null and !q.isEmpty()} ? 'Matching issue records' : 'Last 10 issue records'"></h2>
+      <p class="muted" th:if="${#lists.isEmpty(recent)}">No issue records match this search.</p>
+      <table>
+        <tr><th>Issue ID</th><th>Member</th><th>Book</th><th>Issued</th><th>Due</th><th>Returned</th></tr>
+        <tr th:each="row : ${recent}">
+          <td th:text="${row['Issue_ID']}"></td>
+          <td th:text="${row['Member_ID']} + ' - ' + ${row['Member_Name']}"></td>
+          <td th:text="${row['Title']}"></td>
+          <td th:text="${row['Issue_Date']}"></td>
+          <td th:text="${row['Due_Date']}"></td>
+          <td th:text="${row['Return_Date']} ?: '-'"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

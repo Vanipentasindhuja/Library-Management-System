@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Fines - Member</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="student-page">
+  <div th:replace="~{fragments :: studentNav}"></div>
+  <div class="container">
+    <div class="card">
+      <h2>My fines</h2>
+      <p class="ok" th:if="${msg}" th:text="${msg}"></p>
+      <p class="error" th:if="${err}" th:text="${err}"></p>
+      <p>Total unpaid: <strong th:text="'Rs ' + ${unpaid}"></strong></p>
+      <p class="muted">For fine payment assistance, contact library staff. Payment records and collection tools are restricted to the staff portal.</p>
+      <p class="muted" th:if="${#lists.isEmpty(rows)}">No fines. Keep it up!</p>
+      <table th:unless="${#lists.isEmpty(rows)}">
+        <tr><th>Fine ID</th><th>Issue ID</th><th>Book</th><th>Charge type</th><th>Days late at return/loss</th><th>Amount (Rs)</th><th>Status</th><th>Paid on</th></tr>
+        <tr th:each="row : ${rows}">
+          <td th:text="${row['Fine_ID']}"></td>
+          <td th:text="${row['Issue_ID']}"></td>
+          <td th:text="${row['Title']}"></td>
+          <td th:text="${row['Fine_Type']}"></td>
+          <td th:text="${row['Days_Late']}"></td>
+          <td th:text="${row['Fine_Amount']}"></td>
+          <td th:text="${row['Payment_Status']}"></td>
+          <td th:text="${row['Payment_Date']} ?: '-'"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

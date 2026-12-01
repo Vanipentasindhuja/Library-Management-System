@@ -1,0 +1,201 @@
+﻿Author_ID,First_Name,Middle_Name,Last_Name
+1,A. Anand,,Kumar
+2,Abraham,,Silberschatz
+3,Adel S.,,Sedra
+4,Alan S.,,Willsky
+5,Alan V.,,Oppenheim
+6,Aldous,,Huxley
+7,Alexander,,Johnson
+8,Alfred V.,,Aho
+9,Allan R.,,Hambley
+10,Andrea C.,,Arpaci-Dusseau
+11,Andrew G.,,Barto
+12,Andrew,,Hunt
+13,Andrew S.,,Tanenbaum
+14,Andries van,,Dam
+15,Andy,,Weir
+16,Antoine de,,Saint-Exupéry
+17,Aristotle,,Aristotle
+18,Arthur,,Beiser
+19,Aurélien,,Géron
+20,B. P.,,Lathi
+21,B. S.,,Grewal
+22,Barry J.,,Goodno
+23,Behrouz A.,,Forouzan
+24,Behzad,,Razavi
+25,Benjamin C.,,Kuo
+26,Bram,,Stoker
+27,Brian W.,,Kernighan
+28,Bruce,,Alberts
+29,Bruce R.,,Munson
+30,C. L.,,Wadhwa
+31,Carl,,Hamacher
+32,Carl,,Sagan
+33,Charles C.,,Pinter
+34,Charles,,Darwin
+35,Charles E.,,Leiserson
+36,Charles K.,,Alexander
+37,Charles,,Poole
+38,Christopher M.,,Bishop
+39,Christos H.,,Papadimitriou
+40,D. P.,,Kothari
+41,Daniel,,Kahneman
+42,Darrell F.,,Schroeter
+43,David A.,,Patterson
+44,David G.,,Rethwisch
+45,David,,Halliday
+46,David J.,,Griffiths
+47,David J.,,Wetherall
+48,David L.,,Nelson
+49,David R. H.,,Jones
+50,David,,Thomas
+51,Dennis M.,,Ritchie
+52,Dimitri P.,,Bertsekas
+53,Dimitris G.,,Manolakis
+54,Don,,Norman
+55,Donald E.,,Knuth
+56,Donald F.,,Young
+57,Douglas R.,,Hofstadter
+58,E. Russell,,Johnston
+59,Elecia,,White
+60,Eric R.,,Kandel
+61,Erich,,Gamma
+62,Erwin,,Kreyszig
+63,F. Scott,,Fitzgerald
+64,Farid,,Golnaraghi
+65,Ferdinand P.,,Beer
+66,Frank,,Herbert
+67,Gabriel García,,Márquez
+68,Gene F.,,Franklin
+69,George B.,,Thomas
+70,George,,Orwell
+71,Gerald Jay,,Sussman
+72,Gilbert,,Strang
+73,H. G.,,Wells
+74,Hadi,,Saadat
+75,Harold,,Abelson
+76,Harper,,Lee
+77,Harry R.,,Lewis
+78,Henry F.,,Korth
+79,Herbert,,Bos
+80,Herbert,,Goldstein
+81,Homer,,Homer
+82,Hugh D.,,Young
+83,I. J.,,Nagrath
+84,Ian,,Goodfellow
+85,Isaac,,Asimov
+86,J. D.,,Salinger
+87,J. David,,Powell
+88,J. Duncan,,Glover
+89,J. K.,,Rowling
+90,J. L.,,Meriam
+91,J. P.,,Holman
+92,J. R. R.,,Tolkien
+93,Jack E.,,Kemmerly
+94,Jain and,,Jain
+95,James F.,,Kurose
+96,James F.,,Shackelford
+97,James H.,,Schwartz
+98,James M.,,Gere
+99,James,,Stewart
+100,Jane,,Austen
+101,Jane B.,,Reece
+102,Janice Gillispie,,Mazidi
+103,Jay L.,,Devore
+104,Jeffry L.,,Hirst
+105,Jeremy M.,,Berg
+106,John A.,,Buck
+107,John D.,,Foley
+108,John G.,,Proakis
+109,John,,Green
+110,John,,Harris
+111,John L.,,Hennessy
+112,John L.,,Tymoczko
+113,John N.,,Tsitsiklis
+114,Jonathan,,Clayden
+115,Jonathan W.,,Valvano
+116,Julio de,,Paula
+117,Katsuhiko,,Ogata
+118,Keith W.,,Ross
+119,Kenneth C.,,Smith
+120,Kenneth H.,,Rosen
+121,Khaled,,Hosseini
+122,Kothari,,Kothari
+123,L. G.,,Kraige
+124,Lawrie,,Brown
+125,Lisa A.,,Urry
+126,Louis,,Nashelsky
+127,M. E. Van,,Valkenburg
+128,M. Morris,,Mano
+129,Malvino and,,Brown
+130,Marcus,,Aurelius
+131,Mark Allen,,Weiss
+132,Markus,,Zusak
+133,Mary,,Shelley
+134,Matthew N. O.,,Sadiku
+135,Maurice D.,,Weir
+136,Michael A.,,Boles
+137,Michael D.,,Ciletti
+138,Michael F.,,Ashby
+139,Michael M.,,Cox
+140,Michael,,Sipser
+141,Monica S.,,Lam
+142,Muhammad Ali,,Mazidi
+143,Muhammad H.,,Rashid
+144,Mulukutla S.,,Sarma
+145,Nagrath,,Nagrath
+146,Ned,,Mohan
+147,Nick,,Greeves
+148,Norman S.,,Nise
+149,Nouredine,,Zettili
+150,P. S.,,Bimbhra
+151,Paul,,Horowitz
+152,Paul,,Scherz
+153,Paulo,,Coelho
+154,Peter,,Atkins
+155,Peter B.,,Galvin
+156,Peter,,Norvig
+157,Plato,,Plato
+158,R. K.,,Rajput
+159,Rachel,,Carson
+160,Ralph,,Leighton
+161,Ramesh S.,,Gaonkar
+162,Ray,,Bradbury
+163,Reinhard,,Diestel
+164,Remzi H.,,Arpaci-Dusseau
+165,Richard,,Dawkins
+166,Richard,,Helm
+167,Richard P.,,Feynman
+168,Richard S.,,Sutton
+169,Robert B.,,Leighton
+170,Robert C.,,Martin
+171,Robert L.,,Boylestad
+172,Robert,,Resnick
+173,Roger A.,,Freedman
+174,Ronald L.,,Graham
+175,Ronald W.,,Schafer
+176,Ross,,Anderson
+177,S. Mani,,Naidu
+178,Samir,,Palnitkar
+179,Sheldon,,Ross
+180,Shriver and,,Atkins
+181,Simon,,Monk
+182,Simon,,Singh
+183,Stephen,,Hawking
+184,Stephen J.,,Chapman
+185,Stuart,,Russell
+186,Suzanne,,Collins
+187,Thomas H.,,Cormen
+188,Thomas S.,,Kuhn
+189,Tore M.,,Undeland
+190,Vedam,,Subrahmanyam
+191,Vinay K.,,Ingle
+192,Walter,,Isaacson
+193,William D.,,Callister
+194,William H.,,Hayt
+195,William,,Stallings
+196,Winfield,,Hill
+197,Yoshua,,Bengio
+198,Yunus A.,,Cengel
+199,Yuval Noah,,Harari
+200,Zvonko,,Vranesic

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory - Staff</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div th:replace="~{fragments :: staffNav}"></div>
+  <main class="container">
+    <h2>Physical-copy inventory</h2>
+    <div class="ok" th:if="${msg}" th:text="${msg}"></div>
+    <div class="error" th:if="${err}" th:text="${err}"></div>
+    <p class="muted" th:unless="${damageFeatureAvailable}">Damage tracking is disabled until the additive workflow migration is installed.</p>
+    <section class="card">
+      <form th:action="@{/staff/inventory}" method="get" class="form-grid">
+        <label>Title, Copy ID, or accession<input name="q" maxlength="100" th:value="${q}"></label>
+        <label>Status<select name="status">
+          <option value="">All statuses</option>
+          <option value="Available" th:selected="${status == 'Available'}">Available</option>
+          <option value="Issued" th:selected="${status == 'Issued'}">Issued</option>
+          <option value="Lost" th:selected="${status == 'Lost'}">Lost</option>
+          <option value="Damaged" th:selected="${status == 'Damaged'}">Damaged</option>
+        </select></label>
+        <button type="submit">Search inventory</button>
+      </form>
+      <p class="muted" th:if="${#lists.isEmpty(copies)}">No physical copies match this search.</p>
+      <table th:unless="${#lists.isEmpty(copies)}">
+        <thead><tr><th>Copy ID</th><th>Title</th><th>Accession</th><th>Status</th><th>Acquisition</th><th>Condition action</th></tr></thead>
+        <tbody><tr th:each="copy : ${copies}">
+          <td th:text="${copy['Copy_ID']}"></td><td th:text="${copy['Title']}"></td>
+          <td th:text="${copy['Accession_Number']}"></td>
+          <td th:text="${copy['Status']}"></td><td th:text="${copy['Acquisition_ID']} ?: 'Historical / unknown'"></td>
+          <td>
+            <form th:if="${damageFeatureAvailable and copy['Status'] == 'Available'}"
+                  th:action="@{/staff/inventory/{id}/condition(id=${copy['Copy_ID']})}" method="post">
+              <input type="hidden" name="_csrf" th:value="${csrfToken}">
+              <input type="hidden" name="newStatus" value="Damaged">
+              <button class="small" type="submit">Mark damaged</button>
+            </form>
+            <form th:if="${damageFeatureAvailable and copy['Status'] == 'Damaged'}"
+                  th:action="@{/staff/inventory/{id}/condition(id=${copy['Copy_ID']})}" method="post">
+              <input type="hidden" name="_csrf" th:value="${csrfToken}">
+              <input type="hidden" name="newStatus" value="Available">
+              <button class="small" type="submit">Mark repaired</button>
+            </form>
+          </td>
+        </tr></tbody>
+      </table>
+      <nav class="pagination" aria-label="Inventory pages">
+        <a th:if="${currentPage > 1}" th:href="@{/staff/inventory(q=${q},status=${status},page=${currentPage - 1})}">Previous</a>
+        <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+        <a th:if="${currentPage < totalPages}" th:href="@{/staff/inventory(q=${q},status=${status},page=${currentPage + 1})}">Next</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

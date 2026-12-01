@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Catalog - Member</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="student-page">
+  <div th:replace="~{fragments :: studentNav}"></div>
+  <div class="container">
+    <div class="card">
+      <h2>Search the catalog</h2>
+      <div class="error" th:if="${err}" th:text="${err}"></div>
+      <form th:action="@{/student/catalog}" method="get">
+        <input type="text" name="q" th:value="${q}" placeholder="Title or author">
+        <label>Section
+          <select name="sectionId">
+            <option value="">All sections</option>
+            <option th:each="section : ${sections}" th:value="${section['Section_ID']}"
+                    th:selected="${section['Section_ID'] == sectionId}" th:text="${section['Section_Name']}"></option>
+          </select>
+        </label>
+        <label>Book type
+          <select name="bookTypeId">
+            <option value="">All types</option>
+            <option th:each="type : ${bookTypes}" th:value="${type['Book_Type_ID']}"
+                    th:selected="${type['Book_Type_ID'] == bookTypeId}" th:text="${type['Type_Name']}"></option>
+          </select>
+        </label>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Book ID</th><th>Title</th><th>Authors</th><th>Section</th><th>Type</th><th>Available copies</th><th></th></tr>
+        <tr th:each="row : ${rows}">
+          <td th:text="${row['Book_ID']}"></td>
+          <td th:text="${row['Title']}"></td>
+          <td th:text="${row['Authors']} ?: '-'"></td>
+          <td th:text="${row['Section_Name']}"></td>
+          <td th:text="${row['Type_Name']}"></td>
+          <td>
+            <span th:text="${row['Available_Copies']}">0</span>
+            <span class="muted" th:if="${holdsAvailable and row['On_Hold_Copies'] > 0}"
+                  th:text="' (' + ${row['On_Hold_Copies']} + ' on hold)'"></span>
+          </td>
+          <td>
+            <form th:if="${row['Available_Copies'] == 0}" th:action="@{/student/reserve}" method="post">
+              <input type="hidden" name="_csrf" th:value="${csrfToken}">
+              <input type="hidden" name="bookId" th:value="${row['Book_ID']}">
+              <button class="small" type="submit">Reserve</button>
+            </form>
+          </td>
+        </tr>
+      </table>
+      <nav class="pagination" aria-label="Catalog pages">
+        <a th:if="${currentPage > 1}"
+           th:href="@{/student/catalog(q=${q},sectionId=${sectionId},bookTypeId=${bookTypeId},page=${currentPage - 1})}">Previous</a>
+        <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+        <a th:if="${currentPage < totalPages}"
+           th:href="@{/student/catalog(q=${q},sectionId=${sectionId},bookTypeId=${bookTypeId},page=${currentPage + 1})}">Next</a>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>

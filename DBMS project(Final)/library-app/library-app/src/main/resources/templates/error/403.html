@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Access denied</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <div class="container login-box">
+    <div class="card">
+      <h2>403 - Access denied</h2>
+      <p>Your account does not have permission to open this portal.</p>
+      <a th:href="@{/logout}">Log out and sign in with a different account</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+﻿Book_ID,Title,Edition,Publisher,Price,Section_ID,Book_Type_ID
+1001,The C Programming Language,2nd,Prentice Hall,450,1,1
+1002,Introduction to Algorithms,5th,MIT Press,750,1,1
+1003,Computer Networks,4th,Pearson,650,1,1
+1004,Operating System Concepts,2nd,Wiley,1400,1,1
+1005,Database System Concepts,2nd,McGraw Hill,1600,1,1
+1006,Artificial Intelligence: A Modern Approach,7th,Pearson,450,1,1
+1007,Computer Organization and Design,1st,Morgan Kaufmann,550,1,1
+1008,Computer Architecture: A Quantitative Approach,4th,Morgan Kaufmann,750,1,1
+1009,Data Structures and Algorithm Analysis in C++,1st,Pearson,1400,1,1
+1010,Clean Code,4th,Prentice Hall,1400,7,1
+1011,Design Patterns,7th,Addison-Wesley,750,7,1
+1012,The Pragmatic Programmer,8th,Addison-Wesley,1600,7,1
+1013,Structure and Interpretation of Computer Programs,5th,MIT Press,450,1,1
+1014,"Compilers: Principles, Techniques, and Tools",3rd,Pearson,1100,1,1
+1015,Modern Operating Systems,6th,Pearson,850,1,1
+1016,Computer Graphics: Principles and Practice,3rd,Addison-Wesley,750,1,1
+1017,Pattern Recognition and Machine Learning,6th,Springer,550,1,1
+1018,Deep Learning,2nd,MIT Press,1100,1,1
+1019,"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",2nd,O'Reilly Media,950,1,1
+1020,Reinforcement Learning,6th,MIT Press,1600,7,1
+1021,Digital Design,5th,Pearson,450,1,1
+1022,Digital Logic Design,8th,PHI Learning,1400,7,1
+1023,Microelectronic Circuits,2nd,Oxford University Press,1100,2,1
+1024,Fundamentals of Microelectronics,2nd,Wiley,1400,2,1
+1025,Electronic Devices and Circuit Theory,5th,Pearson,1600,2,1
+1026,Microelectronic Circuits: Analysis and Design,6th,Cengage,1600,2,1
+1027,Signals and Systems,4th,Pearson,550,2,1
+1028,Linear Systems and Signals,1st,Oxford University Press,750,2,1
+1029,Discrete-Time Signal Processing,5th,Pearson,550,2,1
+1030,Digital Signal Processing Using MATLAB,4th,Cengage,550,2,1
+1031,Power Electronics,7th,Pearson,850,2,1
+1032,"Power Electronics: Converters, Applications, and Design",8th,Wiley,950,2,1
+1033,Power Electronics and Drives,3rd,McGraw Hill,950,2,1
+1034,Electrical Machinery,6th,Khanna Publishers,750,2,1
+1035,Electrical Machines,5th,McGraw Hill,550,2,1
+1036,Electric Machinery Fundamentals,3rd,McGraw Hill,1400,2,1
+1037,Electrical Engineering: Principles and Applications,4th,Pearson,650,2,1
+1038,Engineering Circuit Analysis,8th,McGraw Hill,1100,2,1
+1039,Fundamentals of Electric Circuits,5th,McGraw Hill,1400,2,1
+1040,Network Analysis,4th,Prentice Hall,950,1,1
+1041,Control Systems Engineering,1st,Wiley,750,2,1
+1042,Modern Control Engineering,1st,Pearson,950,7,1
+1043,Feedback Control of Dynamic Systems,7th,Pearson,850,7,1
+1044,Automatic Control Systems,2nd,McGraw Hill,750,2,1
+1045,Power System Analysis,6th,McGraw Hill,750,2,1
+1046,Power System Analysis and Design,8th,Cengage,1100,2,1
+1047,Electrical Power Systems,8th,New Age International,650,2,1
+1048,Power System Engineering,5th,McGraw Hill,650,2,1
+1049,Engineering Electromagnetics,4th,McGraw Hill,1400,2,1
+1050,Elements of Electromagnetics,5th,Oxford University Press,1600,2,1
+1051,Engineering Mathematics,7th,Wiley,1600,3,1
+1052,Advanced Engineering Mathematics,7th,Wiley,950,3,1
+1053,Higher Engineering Mathematics,4th,Khanna Publishers,650,3,1
+1054,Thomas' Calculus,8th,Pearson,550,3,1
+1055,Calculus,1st,Cengage,550,3,1
+1056,Linear Algebra and Its Applications,3rd,Cengage,650,3,1
+1057,Introduction to Probability,7th,Athena Scientific,1600,3,1
+1058,A First Course in Probability,2nd,Pearson,1100,3,1
+1059,Probability and Statistics for Engineering and the Sciences,7th,Cengage,1600,3,1
+1060,Engineering Physics,8th,Pearson,1400,4,1
+1061,Concepts of Modern Physics,5th,McGraw Hill,1400,4,1
+1062,Fundamentals of Physics,1st,Wiley,550,4,1
+1063,University Physics,5th,Pearson,950,4,1
+1064,Introduction to Electrodynamics,2nd,Cambridge University Press,850,4,1
+1065,Classical Mechanics,7th,Pearson,650,4,1
+1066,Quantum Mechanics: Concepts and Applications,8th,Wiley,450,4,1
+1067,Introduction to Quantum Mechanics,5th,Cambridge University Press,1400,4,1
+1068,Thermodynamics: An Engineering Approach,3rd,McGraw Hill,1400,4,1
+1069,Fundamentals of Fluid Mechanics,2nd,Wiley,850,4,1
+1070,Heat Transfer,4th,McGraw Hill,650,4,1
+1071,Engineering Mechanics: Statics,6th,Wiley,650,4,1
+1072,Engineering Mechanics: Dynamics,1st,Wiley,1600,4,1
+1073,Mechanics for Engineers,6th,McGraw Hill,1250,4,1
+1074,Strength of Materials,1st,S. Chand,550,5,1
+1075,Mechanics of Materials,6th,Cengage,850,4,1
+1076,Materials Science and Engineering,4th,Wiley,450,5,1
+1077,Introduction to Materials Science for Engineers,4th,Pearson,1600,5,1
+1078,Engineering Materials 1,2nd,Butterworth-Heinemann,550,5,1
+1079,Fundamentals of Materials Science and Engineering,8th,Wiley,550,5,1
+1080,Engineering Chemistry,3rd,Dhanpat Rai,650,6,1
+1081,Physical Chemistry,8th,Oxford University Press,1400,6,1
+1082,Organic Chemistry,3rd,Oxford University Press,850,6,1
+1083,Inorganic Chemistry,7th,Oxford University Press,750,6,1
+1084,Campbell Biology,4th,Pearson,850,6,1
+1085,Molecular Biology of the Cell,7th,Garland Science,950,6,1
+1086,Lehninger Principles of Biochemistry,8th,W. H. Freeman,1400,6,1
+1087,Biochemistry,8th,W. H. Freeman,550,6,1
+1088,Principles of Neural Science,4th,McGraw Hill,750,6,1
+1089,"The Feynman Lectures on Physics, Vol. 1",2nd,Addison-Wesley,950,4,3
+1090,"The Feynman Lectures on Physics, Vol. 2",1st,Addison-Wesley,1600,4,3
+1091,"The Feynman Lectures on Physics, Vol. 3",4th,Addison-Wesley,1600,4,3
+1092,The Art of Electronics,4th,Cambridge University Press,450,2,1
+1093,Practical Electronics for Inventors,2nd,McGraw Hill,450,2,1
+1094,Embedded Systems: Introduction to ARM Cortex-M Microcontrollers,4th,CreateSpace,550,2,1
+1095,The 8051 Microcontroller and Embedded Systems,1st,Pearson,950,2,1
+1096,Making Embedded Systems,2nd,O'Reilly Media,1400,2,1
+1097,Verilog HDL,4th,Prentice Hall,850,1,1
+1098,Digital Signal Processing,8th,Pearson,750,2,1
+1099,"Microprocessor Architecture, Programming, and Applications with the 8085",3rd,Penram International,1600,1,1
+1100,"The Art of Computer Programming, Volume 1",8th,Addison-Wesley,750,1,3
+1101,Concrete Mathematics,8th,Addison-Wesley,1100,3,1
+1102,Introduction to the Theory of Computation,4th,Cengage,550,1,1
+1103,Elements of the Theory of Computation,2nd,Pearson,1100,1,1
+1104,Discrete Mathematics and Its Applications,6th,McGraw Hill,1100,3,1
+1105,A Book of Abstract Algebra,7th,Dover Publications,1250,7,1
+1106,Graph Theory,1st,Springer,550,1,1
+1107,Combinatorics and Graph Theory,1st,Springer,1100,1,1
+1108,Operating Systems: Three Easy Pieces,6th,Arpaci-Dusseau Books,550,1,1
+1109,Computer Security,4th,Pearson,750,1,1
+1110,Cryptography and Network Security,4th,Pearson,1400,1,1
+1111,Security Engineering,8th,Wiley,650,1,1
+1112,Computer Networking: A Top-Down Approach,7th,Pearson,650,1,1
+1113,Data Communications and Networking,5th,McGraw Hill,1250,1,1
+1114,Computer Organization,4th,McGraw Hill,550,1,1
+1115,Digital Computer Electronics,8th,McGraw Hill,1400,1,1
+1116,The Design of Everyday Things,2nd,Basic Books,450,8,1
+1117,"Thinking, Fast and Slow",1st,"Farrar, Straus and Giroux",550,8,1
+1118,The Innovators,4th,Simon & Schuster,650,8,1
+1119,Sapiens,7th,Harper,1250,7,4
+1120,Homo Deus,8th,Harper,750,7,4
+1121,A Brief History of Time,7th,Bantam,450,4,4
+1122,The Selfish Gene,3rd,Oxford University Press,1100,7,4
+1123,Cosmos,1st,Random House,1100,4,4
+1124,"Surely You're Joking, Mr. Feynman!",5th,W. W. Norton,1250,4,1
+1125,The Code Book,5th,Fourth Estate,1100,7,4
+1126,"Gödel, Escher, Bach",8th,Basic Books,650,7,1
+1127,The Structure of Scientific Revolutions,4th,University of Chicago Press,850,7,1
+1128,Silent Spring,4th,Houghton Mifflin,450,7,1
+1129,The Origin of Species,1st,John Murray,950,7,1
+1130,Meditations,1st,Penguin Classics,450,7,4
+1131,The Republic,8th,Penguin Classics,1400,7,4
+1132,Nicomachean Ethics,3rd,Penguin Classics,450,7,4
+1133,The Odyssey,2nd,Penguin Classics,650,7,4
+1134,The Iliad,2nd,Penguin Classics,1600,7,4
+1135,Pride and Prejudice,2nd,Penguin Classics,750,7,4
+1136,1984,7th,Secker & Warburg,550,7,4
+1137,Animal Farm,4th,Secker & Warburg,1600,7,4
+1138,To Kill a Mockingbird,1st,J. B. Lippincott & Co.,1600,7,1
+1139,The Great Gatsby,2nd,Charles Scribner's Sons,1100,7,4
+1140,The Catcher in the Rye,6th,"Little, Brown and Company",850,7,4
+1141,Brave New World,4th,Chatto & Windus,950,7,4
+1142,Fahrenheit 451,4th,Ballantine Books,850,7,4
+1143,The Hobbit,7th,George Allen & Unwin,650,7,4
+1144,The Lord of the Rings,5th,George Allen & Unwin,1250,7,4
+1145,Harry Potter and the Philosopher's Stone,6th,Bloomsbury,550,7,4
+1146,The Alchemist,1st,HarperCollins,1250,7,4
+1147,One Hundred Years of Solitude,2nd,Harper & Row,550,7,4
+1148,The Little Prince,4th,Reynal & Hitchcock,1400,7,4
+1149,The Kite Runner,5th,Riverhead Books,650,7,4
+1150,The Book Thief,6th,Picador,550,7,4
+1151,The Fault in Our Stars,4th,Dutton Books,950,7,4
+1152,The Hunger Games,5th,Scholastic Press,650,7,4
+1153,The Martian,8th,Crown,1400,7,4
+1154,Dune,5th,Chilton Company,1600,7,4
+1155,Foundation,1st,Gnome Press,1400,7,4
+1156,"I, Robot",5th,Gnome Press,550,7,4
+1157,The Time Machine,3rd,Heinemann,850,4,1
+1158,The War of the Worlds,2nd,William Heinemann,550,7,1
+1159,The Invisible Man,3rd,C. Arthur Pearson,850,7,1
+1160,Dracula,5th,Archibald Constable and Company,1600,7,4
+1161,Frankenstein,4th,"Lackington, Hughes, Harding, Mavor & Jones",950,7,4
