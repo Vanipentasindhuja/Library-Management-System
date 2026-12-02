@@ -9,3 +9,5 @@ A web-based application designed to manage library operations efficiently. It pr
 - Vaishali Gautam(https://github.com/v-aishali-g)
 - Macharla Dakshayani(https://github.com/dakshayani96)
 - Noone Mounika(https://github.com/Struggler2874)
+
+Setup guide is in DBMS project(Final)->library-app->SETUP_GUIDE.md
